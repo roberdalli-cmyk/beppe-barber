@@ -12,6 +12,10 @@ Sito statico multilingua per beppebarber.com. HTML, CSS e JavaScript.
 ## Pubblicazione
 Cloudflare Workers Builds segue il branch main. Wrangler esegue `sh build.sh` per copiare pagine, font e immagini in `dist/`.
 
-## Da completare
-- Collegare Google Calendar sostituendo `INSERISCI-ID-PRENOTAZIONE` nelle tre home.
-- Verificare il dominio personalizzato prima di dismettere SiteGround.
+## Prenotazioni
+La pagina `/prenota/` mostra gli orari sempre in `Europe/Rome`. Il servizio usa il calendario esistente di Beppe tramite un bridge Apps Script autenticato dal Worker. Email facoltativa, link privato per gestione e cancellazione.
+
+Attivazione, quote gratuite e limiti di sincronizzazione: [BOOKING-SETUP.md](BOOKING-SETUP.md). Non abilitare `BOOKING_ENABLED` prima di aver autorizzato e verificato il collegamento. I secret non devono essere salvati nel repository.
+
+Verifiche: `node --test tests/*.test.mjs`. Build: `sh build.sh`.
+

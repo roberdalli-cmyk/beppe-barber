@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Prenota · Beppe Barber Shop</title>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/prenota/style.css">
+<script src="/prenota/app.js" type="module"></script>
+</head>
+<body>
+<header><a href="/" aria-label="Beppe Barber Shop, home">BEPPE <span>· BARBER SHOP</span></a><a href="/#dove" data-i18n="where">Dove siamo</a></header>
+<main>
+<section class="intro"><p class="eyebrow" data-i18n="eyebrow">LA TUA POLTRONA A GARDA</p><h1 data-i18n="title">Un momento per te.</h1><p data-i18n="intro">Scegli giorno e ora per il tuo appuntamento di 30 minuti.</p><p class="timezone" data-i18n="zone">Tutti gli orari sono quelli di Roma, Italia (Europe/Rome), anche se ti trovi all’estero.</p></section>
+<p id="status" role="status" aria-live="polite">Carico le disponibilità…</p>
+<section id="booking" class="card" hidden>
+<form id="booking-form">
+<h2 data-i18n="choose">Scegli il tuo orario</h2>
+<label for="date" data-i18n="day">Giorno</label><input id="date" name="date" type="date" required>
+<fieldset><legend data-i18n="times">Orari disponibili · Roma</legend><div id="slots" class="slots"></div></fieldset>
+<p id="selection" class="selection" aria-live="polite"></p>
+<div id="details" hidden>
+<h2 data-i18n="details">I tuoi dati</h2>
+<label for="name" data-i18n="name">Nome e cognome</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="phone" data-i18n="phone">Telefono</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" minlength="6" required>
+<label for="email" data-i18n="email">Email (facoltativa, per ricevere la conferma)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254">
+<div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input type="checkbox" name="privacy" required><span><span data-i18n="privacy">Ho letto l’informativa sul trattamento dei dati per la prenotazione.</span> <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy</a></span></label>
+<button id="submit" type="submit" class="primary" data-i18n="confirm">Conferma appuntamento</button>
+</div>
+</form>
+</section>
+<section id="result" class="card" tabindex="-1" hidden>
+<h2 id="result-title"></h2><p id="appointment" class="appointment"></p><p id="result-note"></p>
+<div id="manage-actions" hidden><p data-i18n="keep">Conserva il link privato per controllare o cancellare il tuo appuntamento.</p><a id="manage-link" class="button" href="#" data-i18n="manage">Link della prenotazione</a><button type="button" id="copy" data-i18n="copy">Copia link</button><button type="button" id="ics" data-i18n="ics">Aggiungi al calendario</button><button type="button" id="cancel" class="danger" data-i18n="cancel">Cancella appuntamento</button></div>
+<div id="cancel-confirm" hidden><p data-i18n="sure">Vuoi cancellare questo appuntamento?</p><button id="cancel-yes" type="button" class="danger" data-i18n="yes">Sì, cancella</button><button id="cancel-no" type="button" data-i18n="no">Mantieni appuntamento</button></div>
+<a href="/prenota/" data-i18n="new">Nuova prenotazione</a>
+</section>
+<p class="address">Piazzale Roma 12 · Garda (VR)<br><span data-i18n="hours">Mar–Sab 08:30–13:00 / 15:00–20:00 · Lun e Dom chiuso</span></p>
+</main><footer><a href="/" data-i18n="home">Torna al sito</a><a href="/privacy-policy/">Privacy</a></footer>
+</body></html>

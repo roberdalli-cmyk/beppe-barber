@@ -1,9 +1,13 @@
 {
   "name": "beppe-barber",
   "compatibility_date": "2026-11-04",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/booking/*"]
   },
+  "vars": { "BOOKING_ENABLED": "false" },
   "build": {
     "command": "sh build.sh"
   },
@@ -20,3 +24,4 @@
     }
   ]
 }
+

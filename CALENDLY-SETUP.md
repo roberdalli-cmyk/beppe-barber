@@ -1,44 +1,26 @@
-# Calendly Free per Beppe — demo prima della pubblicazione
+# Calendly per Barber Shop Beppe
 
-## Stato e configurazione prevista
+## Configurazione
 
-Il sito pubblico rimane sul branch `main` con la pagina Google esistente fino all'approvazione della demo. Il branch di lavoro sostituisce la pagina Google con un widget Calendly ufficiale, caricato solo dopo consenso, e aggiunge `/prenota/`, `/en/prenota/`, `/de/prenota/`.
-
-Il link reale dell'unico evento Calendly va in `booking-config.json`. Finché è `null`, il modulo rifiuta il caricamento e una build di produzione viene interrotta. Non usare link dimostrativi di altre persone.
-
-Calendly deve appartenere a `giuseppepozzani001@gmail.com` e usare effettivamente il piano Free, senza funzioni che funzionano soltanto durante una prova gratuita:
-
-- Un solo evento individuale, durata 30 minuti.
-- Nome pagina: Barber Shop Beppe; luogo: Piazzale Roma 12, 37016 Garda VR, Italia.
-- Unico calendario collegato: il Google Calendar di Beppe. Controllarlo per conflitti e usarlo per creare gli appuntamenti.
-- Account, disponibilità ed evento: Europe/Rome. Nelle opzioni della pagina attivare **Lock the timezone**. Non affidarsi al solo parametro `timezone` nell'URL.
+- Evento: https://calendly.com/beppebarber/appuntamento, individuale, 30 minuti.
+- Proprietario e unico calendario collegato: giuseppepozzani001@gmail.com.
+- Calendario controllato per conflitti e calendario di destinazione: Google Calendar principale di Beppe; Famiglia escluso.
+- Fuso: ora dell’Europa centrale, Italia; opzione **Lock the timezone** abilitata. Corrisponde all’ora di Roma con cambio ora legale automatico. Il blocco è configurato sul servizio Calendly, non affidato a un parametro dell’embed.
 - Martedì–sabato 08:30–13:00 e 15:00–20:00; lunedì e domenica indisponibili.
-- Inizi ogni 30 minuti, nessun margine, 60 giorni di prenotabilità, nessun preavviso minimo come nel programma attuale.
-- Date specifiche 1–7 gennaio 2027 incluse: indisponibili.
-- Nome, email e telefono richiesti. Conferme email abilitate; nessun workflow, SMS o promemoria a pagamento.
+- Inizi ogni 30 minuti, prenotabilità 60 giorni, preavviso minimo zero ore.
+- 1–7 gennaio 2027 inclusi: indisponibili.
+- Nome, email e numero di telefono obbligatori; ospiti aggiuntivi disabilitati.
+- Conferme e cancellazioni email abilitate. Nessun workflow, SMS o promemoria a pagamento.
+- Pagina cliente in italiano; il widget segue la lingua del sito.
 
-## Anteprima isolata
+## Piano
 
-L'ambiente Wrangler `demo` si chiama `beppe-barber-demo`, non ha custom domain né route su beppebarber.com. Per pubblicarlo da Cloudflare Builds usare il branch di lavoro e il comando:
+Configurazione limitata alle funzioni Free: un tipo di evento e un calendario. L’account nuovo mostra una prova iniziale di Teams Plus, senza abbonamento a pagamento, che al termine passa automaticamente al piano Free. Non sono state attivate funzioni necessarie solo alla prova.
 
-```
-BEPPE_PREVIEW=true npx wrangler deploy --env demo
-```
+## Sito e pubblicazione
 
-Il flag deve raggiungere anche il build avviato da Wrangler. Con `BEPPE_PREVIEW=true sh build.sh`, `dist/` conserva il banner demo e i meta noindex; la build normale rimuove tali elementi. Il sito pubblico non va cambiato né va chiuso il programma Google durante la preparazione della demo.
+Cloudflare Workers Builds pubblica `main` sui domini beppebarber.com e www.beppebarber.com. `sh build.sh` verifica la configurazione e prepara `dist/`. Il widget viene caricato solo dopo consenso; i collegamenti di prenotazione italiani, inglesi e tedeschi portano alle pagine locali.
 
-La demo usa il calendario reale per verificare il collegamento. Le prenotazioni di prova creano eventi veri e vanno cancellate dopo il test. Il banner lo rende esplicito. Non contiene elenchi di clienti, chiavi o credenziali.
+Verificati prima della pubblicazione: calendario Google collegato, conflitti esistenti esclusi dalla disponibilità, slot delle 12:30 e 19:30, lunedì e domenica chiusi, chiusura 1–7 gennaio, pagina pubblica in italiano e fuso bloccato. Non è stata inviata una prenotazione di prova né verificata la consegna di un’email reale.
 
-## Verifica prima del passaggio
-
-1. Verificare che il piano risulti Free e che il singolo evento resti utilizzabile senza prova Standard/Teams.
-2. Controllare calendario per conflitti e calendario di destinazione.
-3. Aprire il link pubblico e il widget demo da un browser con fuso diverso: gli slot devono continuare a mostrare Roma senza selettore del fuso.
-4. Verificare orari, pausa pranzo, slot 12:30 e 19:30, lunedì/domenica chiusi e 1–7 gennaio senza disponibilità.
-5. Controllare che gli impegni già registrati su Google tolgano gli slot dalla pagina Calendly.
-6. Eseguire una prenotazione di prova autorizzata, verificare conferma email e orario nel Google Calendar di Beppe, poi cancellare tramite il link Calendly e controllare che lo slot torni libero.
-7. Far provare la demo al proprietario e attendere l'approvazione esplicita per pubblicare su beppebarber.com.
-
-Solo dopo approvazione pubblicare il branch su `main`, aggiornare il link Google Business e chiudere il vecchio programma Google alle nuove prenotazioni senza cancellare gli eventi esistenti. Le app calendario dei clienti possono ancora visualizzare gli eventi nel proprio fuso; il blocco riguarda la pagina di prenotazione e le conferme Calendly.
-
-Il vecchio progetto Apps Script non va distribuito né autorizzato: questa integrazione non lo utilizza.
+Gli appuntamenti Google esistenti restano nel calendario e continuano a bloccare i rispettivi orari. Il vecchio programma Google non viene eliminato da questa modifica al sito. Le app calendario dei clienti possono rappresentare gli eventi nel fuso personale; il blocco riguarda la pagina Calendly.

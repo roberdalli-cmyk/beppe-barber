@@ -12,8 +12,8 @@ Sito statico multilingua per beppebarber.com. HTML, CSS e JavaScript.
 ## Pubblicazione
 Cloudflare Workers Builds segue il branch main. Wrangler esegue `sh build.sh` per copiare pagine, font e immagini in `dist/`.
 
-## Demo Calendly
+## Prenotazioni Calendly
 
-La bozza sostituisce le prenotazioni Google con Calendly Free. Il fuso viene bloccato su Europe/Rome nell'evento Calendly; `booking-config.json` contiene il link del singolo appuntamento da 30 minuti. Il collegamento è ancora da configurare.
+Le pagine `/prenota/`, `/en/prenota/` e `/de/prenota/` e il modulo nella homepage usano il widget Calendly ufficiale, caricato dopo consenso. Il singolo evento da 30 minuti è collegato al Google Calendar di Beppe e mantiene il fuso bloccato sull’ora di Roma nelle impostazioni Calendly.
 
-La demo usa un ambiente Cloudflare separato e non modifica il dominio pubblico. Preparazione, prove e passaggio dopo approvazione: [CALENDLY-SETUP.md](CALENDLY-SETUP.md).
+Il link pubblico è in `booking-config.json`. La build ne verifica la validità prima della pubblicazione. Configurazione e verifiche: [CALENDLY-SETUP.md](CALENDLY-SETUP.md).

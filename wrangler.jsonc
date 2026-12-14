@@ -18,13 +18,5 @@
       "pattern": "www.beppebarber.com",
       "custom_domain": true
     }
-  ],
-  "env": {
-    "demo": {
-      "name": "beppe-barber-demo",
-      "workers_dev": true,
-      "preview_urls": true,
-      "routes": []
-    }
-  }
+  ]
 }

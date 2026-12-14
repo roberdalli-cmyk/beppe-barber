@@ -3,10 +3,10 @@
   var consentKey = 'bb_external_v2', configPromise, widgetPromise;
   var lang = document.documentElement.lang.slice(0, 2);
   var words = {
-    it: { loading: 'Caricamento delle disponibilità…', error: 'Le prenotazioni non sono momentaneamente disponibili.', retry: 'Riprova', external: 'Apri Calendly', demo: 'DEMO · Anteprima delle prenotazioni Calendly. Gli eventuali appuntamenti di prova vengono registrati nel calendario reale di Beppe.' },
-    en: { loading: 'Loading available times…', error: 'Online booking is temporarily unavailable.', retry: 'Try again', external: 'Open Calendly', demo: 'DEMO · Calendly booking preview. Any test appointments will be saved in Beppe’s real calendar.' },
-    de: { loading: 'Freie Termine werden geladen…', error: 'Die Online-Buchung ist vorübergehend nicht verfügbar.', retry: 'Erneut versuchen', external: 'Calendly öffnen', demo: 'DEMO · Vorschau der Calendly-Buchung. Testtermine werden im echten Kalender von Beppe gespeichert.' }
-  }[lang] || { loading: 'Loading…', error: 'Booking unavailable.', retry: 'Retry', external: 'Open Calendly', demo: 'DEMO · Test appointments are saved in Beppe’s real calendar.' };
+    it: { loading: 'Caricamento delle disponibilità…', error: 'Le prenotazioni non sono momentaneamente disponibili.', retry: 'Riprova', external: 'Apri Calendly' },
+    en: { loading: 'Loading available times…', error: 'Online booking is temporarily unavailable.', retry: 'Try again', external: 'Open Calendly' },
+    de: { loading: 'Freie Termine werden geladen…', error: 'Die Online-Buchung ist vorübergehend nicht verfügbar.', retry: 'Erneut versuchen', external: 'Calendly öffnen' }
+  }[lang] || { loading: 'Loading…', error: 'Booking unavailable.', retry: 'Retry', external: 'Open Calendly' };
   function config() {
     if (!configPromise) configPromise = fetch('/booking-config.json', { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('config'); return r.json();
@@ -48,12 +48,6 @@
     }).finally(function () { gate.dataset.loading = '0'; });
   }
   function start() {
-    config().then(function (c) {
-      if (c.preview) {
-        var banner = document.createElement('div'); banner.className = 'booking-demo-banner'; banner.textContent = words.demo;
-        banner.style.cssText = 'padding:13px 22px;background:#ffe5a7;color:#332710;text-align:center;font:600 13px/1.5 Arial,sans-serif;position:relative;z-index:90'; document.body.prepend(banner);
-      }
-    }).catch(function () {});
     if (document.body.dataset.bookingPage === 'true') {
       document.querySelectorAll('[data-provider="calendly"]').forEach(function (gate) {
         var button = gate.querySelector('[data-load]');

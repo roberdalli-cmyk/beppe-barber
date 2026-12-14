@@ -1,13 +1,9 @@
 {
   "name": "beppe-barber",
   "compatibility_date": "2026-11-04",
-  "main": "src/worker.js",
   "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/booking/*"]
+    "directory": "./dist"
   },
-  "vars": { "BOOKING_ENABLED": "false" },
   "build": {
     "command": "sh build.sh"
   },
@@ -22,6 +18,13 @@
       "pattern": "www.beppebarber.com",
       "custom_domain": true
     }
-  ]
+  ],
+  "env": {
+    "demo": {
+      "name": "beppe-barber-demo",
+      "workers_dev": true,
+      "preview_urls": true,
+      "routes": []
+    }
+  }
 }
-

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beppe — Barbiere a Garda | Taglio e barba in Piazzale Roma</title>
@@ -583,11 +584,11 @@ body.menu-open .brand .brand-logo{mix-blend-mode:normal;background:var(--paper);
         <div class="bk-ways">
           <a class="bway" href="/prenota/">
             <span class="bi"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9.5 15 2 2 3.5-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span><b>Scegli giorno e ora</b><span>Prenoti sul sito, con orario italiano</span></span>
+            <span><b>Scegli giorno e ora</b><span>Prenoti online, con orario italiano</span></span>
           </a>
           <div class="bway">
             <span class="bi"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span><b>La tua conferma</b><span>Sul sito; via email se la indichi</span></span>
+            <span><b>La tua conferma</b><span>La ricevi via email</span></span>
           </div>
           <a class="bway" href="#dove">
             <span class="bi"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg></span>
@@ -612,8 +613,8 @@ body.menu-open .brand .brand-logo{mix-blend-mode:normal;background:var(--paper);
         
         <div class="cal-wrap" id="cal">
           <div class="cal-head"><span class="brandm">Disponibilità · Bottega Beppe</span><span class="live"><span class="d"></span>Prenotazione online</span></div>
-          <div class="gate gate-cal"><p>Scegli giorno e ora sul sito. Gli orari sono sempre quelli di Roma, Italia.</p><a class="btn btn-brass" href="/prenota/">Scegli il tuo orario</a></div>
-          <p class="cal-hint">Orario italiano · Europe/Rome</p>
+          <div class="gate gate-cal" data-gate data-provider="calendly"><p>Per mostrare le disponibilità viene caricato un modulo di Calendly, che può usare cookie propri. <a href="/cookie-policy/">Cookie Policy</a></p><button type="button" class="btn btn-brass" data-load>Carica le disponibilità</button></div>
+          <p class="cal-hint">Ora della bottega · Roma, Italia</p>
         </div>
       </div>
     </div>
@@ -747,25 +748,26 @@ body.menu-open .brand .brand-logo{mix-blend-mode:normal;background:var(--paper);
 (function(){var t=document.getElementById('navToggle'), m=document.getElementById('mMenu');if(!t||!m) return;function close(){t.classList.remove('open');m.classList.remove('open');t.setAttribute('aria-expanded','false');m.setAttribute('aria-hidden','true');t.setAttribute('aria-label','Apri menu');document.body.classList.remove('menu-open');}function open(){t.classList.add('open');m.classList.add('open');t.setAttribute('aria-expanded','true');m.setAttribute('aria-hidden','false');t.setAttribute('aria-label','Chiudi menu');document.body.classList.add('menu-open');}t.addEventListener('click',function(){t.classList.contains('open')?close():open();});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
 </script>
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookie" hidden>
-  <p><b>Cookie</b> Questo sito usa solo cookie tecnici. La mappa è un contenuto di Google e si carica solo se la accetti. <a href="/cookie-policy/">Cookie Policy</a></p>
+  <p><b>Cookie</b> Questo sito usa solo cookie tecnici. Il modulo di prenotazione è fornito da Calendly e la mappa da Google; si caricano solo se li accetti. <a href="/cookie-policy/">Cookie Policy</a></p>
   <div class="cookie-actions"><button type="button" class="btn btn-line" data-cookie-reject>Solo necessari</button><button type="button" class="btn btn-dark" data-cookie-accept>Accetta</button></div>
 </div>
+<script src="/assets/booking.js"></script>
 <script>
 (function(){
-var KEY='bb_google_ok';
+var KEY='bb_external_v2';
 function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 var bar=document.getElementById('cookieBar');
-function load(g){var f=document.createElement('iframe');f.className=g.getAttribute('data-cls');f.title=g.getAttribute('data-title');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src=g.getAttribute('data-src');g.replaceWith(f);}
-function loadAll(){document.querySelectorAll('[data-gate]').forEach(load)}
+function load(g){if(g.getAttribute('data-provider')==='calendly'){window.BBBookings.mount(g);return;}var f=document.createElement('iframe');f.className=g.getAttribute('data-cls');f.title=g.getAttribute('data-title');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src=g.getAttribute('data-src');g.replaceWith(f);}
+function loadAll(){document.querySelectorAll('[data-gate]').forEach(function(g){var k=g.getAttribute('data-provider')==='calendly'?'bb_calendly_ok':'bb_google_ok';var ok=false;try{ok=localStorage.getItem(k)==='1'}catch(e){}if(get()==='1'||ok)load(g)})}
 function hideBar(){if(bar)bar.hidden=true}
 if(bar&&get()===null)bar.hidden=false;
-if(get()==='1')loadAll();
+loadAll();
 var a=document.querySelector('[data-cookie-accept]'),r=document.querySelector('[data-cookie-reject]');
 if(a)a.addEventListener('click',function(){set('1');loadAll();hideBar()});
-if(r)r.addEventListener('click',function(){set('0');hideBar()});
-document.querySelectorAll('[data-gate] [data-load]').forEach(function(b){b.addEventListener('click',function(){set('1');loadAll();hideBar()})});
-document.querySelectorAll('[data-cookie-prefs]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){};location.reload()})});
+if(r)r.addEventListener('click',function(){set('0');try{localStorage.removeItem('bb_calendly_ok');localStorage.removeItem('bb_google_ok')}catch(e){}hideBar()});
+document.querySelectorAll('[data-gate] [data-load]').forEach(function(b){b.addEventListener('click',function(){var g=b.closest('[data-gate]');var k=g.getAttribute('data-provider')==='calendly'?'bb_calendly_ok':'bb_google_ok';try{localStorage.setItem(k,'1')}catch(e){}load(g);hideBar()})});
+document.querySelectorAll('[data-cookie-prefs]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY);localStorage.removeItem('bb_calendly_ok');localStorage.removeItem('bb_google_ok')}catch(e){};location.reload()})});
 })();
 </script>
 <script>

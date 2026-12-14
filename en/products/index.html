@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hair and beard products | Beppe Barber Garda</title>
@@ -567,7 +568,7 @@ body.menu-open .brand .brand-logo{mix-blend-mode:normal;background:var(--paper);
 </div>
 <script>
 (function(){
-var KEY='bb_google_ok';
+var KEY='bb_external_v2';
 function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 var bar=document.getElementById('cookieBar');
@@ -580,8 +581,9 @@ var a=document.querySelector('[data-cookie-accept]'),r=document.querySelector('[
 if(a)a.addEventListener('click',function(){set('1');loadAll();hideBar()});
 if(r)r.addEventListener('click',function(){set('0');hideBar()});
 document.querySelectorAll('[data-gate] [data-load]').forEach(function(b){b.addEventListener('click',function(){set('1');loadAll();hideBar()})});
-document.querySelectorAll('[data-cookie-prefs]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){};location.reload()})});
+document.querySelectorAll('[data-cookie-prefs]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY);localStorage.removeItem('bb_calendly_ok');localStorage.removeItem('bb_google_ok')}catch(e){};location.reload()})});
 })();
 </script>
 </body>
 </html>
+
